@@ -1,4 +1,4 @@
-package tripo
+package tripo3d
 
 import (
 	"bytes"
@@ -77,10 +77,11 @@ func Result(taskID string) (TaskResult, error) {
 		Message string `json:"message"`
 		Data    struct {
 			Status       string `json:"status"`
-			Progress     int    `json:"progress"`
+			Progress     int64  `json:"progress"`
 			ErrorMessage string `json:"error_message"`
 			Output       struct {
-				ModelURL string `json:"model_url"`
+				ModelURL         string `json:"model_url"`
+				RenderedImageUrl string `json:"rendered_image_url"`
 			} `json:"output"`
 		} `json:"data"`
 	}
@@ -93,7 +94,7 @@ func Result(taskID string) (TaskResult, error) {
 	d := r.Data
 	switch d.Status {
 	case "success":
-		return TaskResult{Progress: d.Progress, ModelURL: d.Output.ModelURL}, nil
+		return TaskResult{Progress: d.Progress, ModelURL: d.Output.ModelURL, RenderedImageUrl: d.Output.RenderedImageUrl}, nil
 	case "failed", "cancelled", "banned", "expired":
 		if d.ErrorMessage != "" {
 			return TaskResult{}, errors.Errorf("tripo: task %s: %s", d.Status, d.ErrorMessage)
@@ -164,6 +165,7 @@ func Convert(taskID string, format string) (string, error) {
 }
 
 type TaskResult struct {
-	Progress int    // 0–100
-	ModelURL string // status=success 时的 GLB 下载地址
+	Progress         int64  `json:"progress"`           // 0–100
+	ModelURL         string `json:"model_url"`          // status=success 时的 GLB 下载地址
+	RenderedImageUrl string `json:"rendered_image_url"` // status=success 时的 GLB 下载地址
 }

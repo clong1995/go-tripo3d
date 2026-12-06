@@ -1,4 +1,4 @@
-package tripo
+package tripo3d
 
 import (
 	"testing"
