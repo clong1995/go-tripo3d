@@ -31,7 +31,7 @@ func TestGenerateImageTo3D(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := GenerateImageTo3D("", tt.args.images)
+			got, err := GenerateImageTo3D(tt.args.apiKey, tt.args.model, tt.args.inputs)
 			if (err != nil) != tt.wantErr {
 				t.Errorf("TestGenerateImageTo3D() error = %v, wantErr %v", err, tt.wantErr)
 				return
