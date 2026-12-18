@@ -4,7 +4,6 @@ import (
 	"net/http"
 	"time"
 
-	pcolor "github.com/clong1995/go-ansi-color"
 	"github.com/clong1995/go-config"
 )
 
@@ -12,7 +11,7 @@ var prefix = "tripo3d"
 
 var client *http.Client
 
-var apiKey string
+var tripo3DApiKey string
 
 func init() {
 	readConfig()
@@ -36,9 +35,5 @@ func newClient() {
 }
 
 func readConfig() {
-	var exists bool
-	if apiKey, exists = config.Value[string]("TRIPO3D API KEY"); !exists {
-		pcolor.PrintFatal(prefix, "TRIPO3D API KEY not found")
-		return
-	}
+	tripo3DApiKey, _ = config.Value[string]("TRIPO3D API KEY")
 }
