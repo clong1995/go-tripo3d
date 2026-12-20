@@ -29,14 +29,16 @@ func GenerateImageTo3D(apiKey, model string, inputs [4]string) (string, error) {
 		return "", errors.New("model is empty")
 	}
 
-	type request struct {
-		Inputs [4]string `json:"inputs"`
-		Model  string    `json:"model"`
-	}
-
-	data, err := json.Marshal(request{
-		Inputs: inputs,
-		Model:  model,
+	data, err := json.Marshal(struct {
+		Model           string    `json:"model"`
+		Inputs          [4]string `json:"inputs"`
+		TextureQuality  string    `json:"texture_quality"`
+		GeometryQuality string    `json:"geometry_quality"`
+	}{
+		Model:           model,
+		Inputs:          inputs,
+		TextureQuality:  "detailed",
+		GeometryQuality: "detailed",
 	})
 	if err != nil {
 		return "", errors.WithStack(err)
